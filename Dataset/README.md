@@ -1,27 +1,28 @@
 # Dataset
 
-The notebooks expect **34 CSV files** (one per vehicle experiment) under `Dataset/Data/`, organised in one sub-folder per vehicle class:
+The project uses the public **IMaTS-McGill on-road vehicle CO2 emissions dataset**
+(<https://github.com/IMaTS-McGill/Vehicle-CO2-emissions>): 1 Hz OBD and PEMS measurements from
+34 on-road experiments (27 distinct vehicles) in three classes (Class I ICEV, Class I HEV, Class II).
+
+```bash
+bash scripts/get_public_dataset.sh      # clones the dataset repo and copies "Processed Data" to Dataset/Data/
+```
 
 ```
 Dataset/Data/
-├── <vehicle_class_1>/<Make_Model_Year>_(<Month_Year>).csv
-├── <vehicle_class_2>/...
-└── ...
+├── Class I - HEV/    11 files
+├── Class I - ICEV/   21 files
+└── Class II/          2 files
 ```
 
-The file name (`<Make_Model_Year>_(...)`) is used to derive `vehicle_id`; the parent folder name is used as `vehicle_class`.
+The folder name is the vehicle class; the file name (`Make_Model_Year_(Month_Year).csv`) identifies the vehicle.
+The CSV files are not committed (see `.gitignore`).
 
-## Format
+**Do not replace these files with generated or edited data.** An earlier run of this project used a folder of
+synthetic files; see `archive/synthetic_data_run/README.md` for why those results are not reported.
 
-Each file is a 1 Hz driving log. Columns used by the notebooks include:
-
-`DateTime`, `Latitude [deg]`, `Longitude [deg]`, `Altitude [m]`, `GPS Speed [km.h-1]`, `Vehicle Speed [km.h-1]`, `Engine Speed [rpm]`, `Acceleration [m.s-2]`, `Fuel Rate [l.h-1]`, `Fuel Rate1 [g.s-1]`, `Intake Air Temperature [c]`, `Mass Air Flow Rate [g.s-1]`, `Intake Manifold Absolute Pressure [kpa]`, `Barometric Pressure [kpa]`, `Temperature [c]`, `Phi`, `Slope [%]`, `CO2 Conc. [%]`, `CO2 Rate [g.s-1]`.
-
-## Source
-
-> **TODO:** add the dataset name, authors, licence and citation here before publishing.
-
-## Notes
-
-- The raw CSVs are **not** committed (see `.gitignore`) — download them and place them here.
-- The notebooks also try `Dataset/Synthetic Data` and a `generate_synthetic_dataset` helper if `Dataset/Data` is empty. That helper module is not included in this repo.
+## Citation
+Alakus, C., Miranda-Moreno, L., Labbe, A., Perez Villasenor, A. & Sun, L. (2024),
+*Modeling Vehicle CO2 Emissions: Assessing Alternative Methods, Lag Effects, and Internal-External Factors*
+(<https://ssrn.com/abstract=4832223>). The dataset repository does not state a licence; check with its authors before
+redistributing the data.

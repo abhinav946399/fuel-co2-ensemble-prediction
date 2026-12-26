@@ -1,12 +1,18 @@
-# Roadmap — Stage 2
+# Roadmap
 
-Stage 1 (modelling and explainability) is complete. Stage 2 turns the trained models into a usable application.
+## Stage I - done
+- [x] Public dataset (IMaTS-McGill) cleaned, split into trips, leakage-checked features (base + extended)
+- [x] Five base regressors tuned with RandomizedSearchCV + GroupKFold (boosters), fixed settings for RF/ET
+- [x] Voting, Stacking, Extension Voting, Extension Stacking (group-aware meta-learner folds)
+- [x] Trip-wise and vehicle-wise evaluation, T+0 (estimate) and T+5 (forecast), repeated-split robustness check
+- [x] SHAP (exact for the stack) and LIME in the notebooks
+- [x] Shared `fuelco2` package with unit tests (trip boundaries, target alignment, feature causality, split integrity)
 
-- [ ] **Model serving** — export the final Extension Stacking models (trip- and vehicle-wise) with a stable preprocessing + feature-engineering function shared by the notebooks and the API.
-- [ ] **FastAPI backend** — `/predict` (fuel and CO₂), `/explain` (SHAP values for a request), `/health`; input validation with Pydantic.
-- [ ] **Frontend dashboard** — enter vehicle and driving parameters, view predictions, charts and SHAP explanations.
-- [ ] **LLM chatbot** — answer questions about predictions and explanations in plain language, grounded in the model outputs.
-- [ ] **Integration and deployment** — containerise (Docker), deploy, add tests and CI.
-- [ ] **Report and demo** — final report (April 2027), architecture diagram, screenshots / demo link in the README.
+## Stage II - next
+- [ ] FastAPI backend: `/predict`, `/explain`, `/health`; upload validation (columns, units, 1 Hz)
+- [ ] Compact serving model (the full Extension Stacking bundle is large)
+- [ ] React dashboard: upload, time series, residuals, explanations
+- [ ] Chatbot grounded on computed results (predictions, SHAP, LIME, findings); numbers checked against the facts
+- [ ] Docker + free cloud deployment, CI
 
-Update this file, and the status table in the README, as items are completed.
+See `docs/` for the architecture options considered.

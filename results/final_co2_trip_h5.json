@@ -1,0 +1,66 @@
+{
+  "reference": {
+    "all": {
+      "mean_rate": 1.1509229506612666,
+      "p90_rate": 3.1939798840072973,
+      "per_km": 177.27749230626705,
+      "n_rows": 286600
+    },
+    "Class I - HEV": {
+      "mean_rate": 0.469071973081491,
+      "p90_rate": 2.399249560778255,
+      "per_km": 68.50507721947545,
+      "n_rows": 125534
+    },
+    "Class I - ICEV": {
+      "mean_rate": 1.5553005695604978,
+      "p90_rate": 3.473164128461696,
+      "per_km": 279.4522989264699,
+      "n_rows": 141187
+    },
+    "Class II": {
+      "mean_rate": 2.584728360388806,
+      "p90_rate": 5.902965704183494,
+      "per_km": 238.62632200954727,
+      "n_rows": 19879
+    }
+  },
+  "target": "co2",
+  "horizon": 5,
+  "split": "trip",
+  "model_name": "ext_grouped_stacking",
+  "metrics": {
+    "MSE": 0.8782374123324131,
+    "RMSE": 0.9371432186877378,
+    "MAE": 0.6211862757067087,
+    "R2": 0.43524399131124725
+  },
+  "tuned_params": {
+    "xgb": {
+      "subsample": 0.7,
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.05
+    },
+    "lgbm": {
+      "num_leaves": 31,
+      "n_estimators": 300,
+      "max_depth": 8,
+      "learning_rate": 0.03
+    },
+    "cat": {
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 1,
+      "iterations": 400,
+      "depth": 4
+    }
+  },
+  "quick": false,
+  "grouped_stacking": false,
+  "target_history": false,
+  "extended": true,
+  "package_version": "0.1.0",
+  "n_train": 36240,
+  "n_test": 69161,
+  "seconds": 230.8
+}

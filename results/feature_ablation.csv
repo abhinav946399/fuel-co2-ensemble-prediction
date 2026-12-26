@@ -1,0 +1,17 @@
+target,horizon,fuel_history,features,split,n_features,MAE,R2
+co2,T+0,no-history,base,trip,102,0.1428,0.9194
+co2,T+0,no-history,base,vehicle,102,0.2075,0.8971
+co2,T+0,no-history,extended,trip,146,0.1322,0.9269
+co2,T+0,no-history,extended,vehicle,146,0.2028,0.8864
+co2,T+5,no-history,base,trip,102,0.6219,0.4274
+co2,T+5,no-history,base,vehicle,102,0.7947,0.3475
+co2,T+5,no-history,extended,trip,146,0.6169,0.4493
+co2,T+5,no-history,extended,vehicle,146,0.7746,0.3697
+fuel,T+0,no-history,base,trip,102,0.0417,0.9519
+fuel,T+0,no-history,base,vehicle,102,0.0809,0.9015
+fuel,T+0,no-history,extended,trip,146,0.0401,0.9492
+fuel,T+0,no-history,extended,vehicle,146,0.0802,0.8991
+fuel,T+5,history,base,trip,106,0.2372,0.3129
+fuel,T+5,history,base,vehicle,106,0.3035,0.3581
+fuel,T+5,history,extended,trip,150,0.232,0.3485
+fuel,T+5,history,extended,vehicle,150,0.3034,0.371
